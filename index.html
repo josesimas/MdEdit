@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>MdEdit</title>
+  </head>
+  <body>
+    <header id="toolbar" role="toolbar" aria-label="Formatting"></header>
+
+    <main id="workspace">
+      <section id="split-view">
+        <div id="source-pane"></div>
+        <div id="divider" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
+        <div id="preview-pane">
+          <article id="preview" class="markdown-body"></article>
+        </div>
+      </section>
+      <section id="wysiwyg-view" hidden>
+        <div id="wysiwyg-root"></div>
+      </section>
+    </main>
+
+    <footer id="statusbar">
+      <span id="status-message"></span>
+      <span class="spacer"></span>
+      <span id="status-position"></span>
+      <span id="status-counts"></span>
+    </footer>
+
+    <!-- Filled with the rendered document for printing and PDF export. -->
+    <article id="print-root" class="markdown-body"></article>
+
+    <dialog id="link-dialog">
+      <form method="dialog">
+        <h2>Insert link</h2>
+        <label>Text <input id="link-text" type="text" autocomplete="off" /></label>
+        <label>URL <input id="link-url" type="text" autocomplete="off" placeholder="https://" /></label>
+        <div class="dialog-actions">
+          <button type="button" id="link-cancel">Cancel</button>
+          <button type="submit" id="link-ok" class="primary">Insert</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
