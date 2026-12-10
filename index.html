@@ -44,6 +44,34 @@
       </form>
     </dialog>
 
+    <dialog id="font-dialog">
+      <form method="dialog">
+        <h2>WYSIWYG fonts</h2>
+        <fieldset>
+          <legend>Text</legend>
+          <div class="font-row">
+            <label>Font <select id="font-text-font"></select></label>
+            <label class="size">Size <input id="font-text-size" type="number" min="8" max="48" step="1" /></label>
+          </div>
+          <input id="font-text-font-custom" type="text" autocomplete="off" placeholder="Font name" aria-label="Text font name" hidden />
+        </fieldset>
+        <fieldset>
+          <legend>Code</legend>
+          <div class="font-row">
+            <label>Font <select id="font-code-font"></select></label>
+            <label class="size">Size <input id="font-code-size" type="number" min="8" max="48" step="1" /></label>
+          </div>
+          <input id="font-code-font-custom" type="text" autocomplete="off" placeholder="Font name" aria-label="Code font name" hidden />
+        </fieldset>
+        <div class="dialog-actions">
+          <button type="button" id="font-reset">Reset to defaults</button>
+          <span class="spacer"></span>
+          <button type="button" id="font-cancel">Cancel</button>
+          <button type="submit" class="primary">OK</button>
+        </div>
+      </form>
+    </dialog>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

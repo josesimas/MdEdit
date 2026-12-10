@@ -9,6 +9,7 @@ A WYSIWYG markdown editor written in Rust and using Tauri for cross platform. To
   - **WYSIWYG** – edit the formatted document directly, like a word processor.
 - **Formatting toolbar** that works on the selection in both modes: bold, italic, strikethrough, inline code, headings 1–3, bulleted, numbered and task lists, quotes, code blocks, links, images, tables and horizontal rules, plus undo and redo.
 - **Images** – insert from the toolbar, drop image files on the window, or paste an image from the clipboard. Images are copied into an `images` folder next to the document and linked with a relative path.
+- **Fonts** – choose the font and size used in WYSIWYG mode, separately for text and for code, from the toolbar or the View menu.
 - **Export to PDF** and printing.
 - New / Open / Save / Save As with native dialogs, a prompt for unsaved changes, and opening `.md` files dropped on the window or passed on the command line.
 - GitHub-flavoured markdown: tables, task lists, strikethrough, autolinks and footnotes.
@@ -70,6 +71,7 @@ cargo test
 | `src/wysiwyg-editor.ts` | WYSIWYG editor (Milkdown) |
 | `src/preview.ts` | Live preview and scroll synchronisation |
 | `src/toolbar.ts` | Toolbar |
+| `src/fonts.ts`, `src/font-dialog.ts` | WYSIWYG font settings |
 
 ## License
 

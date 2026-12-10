@@ -127,6 +127,8 @@ fn build_menu(app: &AppHandle) -> tauri::Result<()> {
     let view = SubmenuBuilder::new(app, "View")
         .item(&item("mode_split", "Markdown with Preview", Some("CmdOrCtrl+1"))?)
         .item(&item("mode_wysiwyg", "WYSIWYG", Some("CmdOrCtrl+2"))?)
+        .separator()
+        .item(&item("fonts", "WYSIWYG Fonts…", None)?)
         .build()?;
 
     #[allow(unused_mut)]

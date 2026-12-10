@@ -398,10 +398,11 @@ body.resizing {
   --crepe-color-selected: var(--selection);
   --crepe-color-inline-area: var(--bg-code);
 
-  --crepe-base-font-size: 16px;
-  --crepe-font-title: var(--font-doc);
-  --crepe-font-default: var(--font-doc);
-  --crepe-font-code: var(--font-mono);
+  /* The --wys-* variables hold the user's font settings (see fonts.ts). */
+  --crepe-base-font-size: var(--wys-size-text, 16px);
+  --crepe-font-title: var(--wys-font-text, var(--font-doc));
+  --crepe-font-default: var(--wys-font-text, var(--font-doc));
+  --crepe-font-code: var(--wys-font-code, var(--font-mono));
 
   --crepe-shadow-1: 0 1px 3px 1px rgba(0, 0, 0, 0.15), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   --crepe-shadow-2: 0 2px 6px 2px rgba(0, 0, 0, 0.15), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
@@ -416,6 +417,17 @@ body.resizing {
 
 .milkdown .ProseMirror {
   padding: 28px 48px 40vh;
+}
+
+.milkdown .ProseMirror code {
+  font-size: calc(var(--wys-code-scale, 0.875) * 1em);
+}
+
+.milkdown .milkdown-code-block .cm-editor,
+.milkdown .milkdown-code-block .cm-editor .cm-scroller,
+.milkdown .milkdown-code-block .milkdown-code-block-placeholder {
+  font-family: var(--crepe-font-code);
+  font-size: var(--wys-size-code, 14px);
 }
 
 /* ---- Status bar ------------------------------------------------------------------------- */
@@ -480,6 +492,90 @@ dialog input {
 dialog input:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
+}
+
+dialog fieldset {
+  margin: 0 0 12px;
+  padding: 8px 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+dialog legend {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+dialog select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px var(--font-ui);
+}
+
+dialog fieldset > input {
+  margin: -4px 0 12px;
+}
+
+.font-row {
+  display: flex;
+  gap: 12px;
+}
+
+.font-row label {
+  flex: 1;
+}
+
+.font-row label.size {
+  flex: 0 0 84px;
+}
+
+dialog fieldset {
+  margin: 0 0 12px;
+  padding: 8px 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+dialog legend {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+dialog select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px var(--font-ui);
+}
+
+dialog fieldset > input {
+  margin: -4px 0 12px;
+}
+
+.font-row {
+  display: flex;
+  gap: 12px;
+}
+
+.font-row label {
+  flex: 1;
+}
+
+.font-row label.size {
+  flex: 0 0 84px;
 }
 
 .dialog-actions {

@@ -1,4 +1,5 @@
 import {
+  ALargeSmall,
   Bold,
   Code,
   Columns2,
@@ -37,7 +38,8 @@ export type ToolbarAction =
   | 'new'
   | 'open'
   | 'save'
-  | 'export_pdf';
+  | 'export_pdf'
+  | 'fonts';
 
 interface ButtonSpec {
   action: ToolbarAction;
@@ -83,6 +85,7 @@ const GROUPS: ButtonSpec[][] = [
     { action: 'table', icon: Table, label: 'Insert table' },
     { action: 'hr', icon: Minus, label: 'Horizontal rule' },
   ],
+  [{ action: 'fonts', icon: ALargeSmall, label: 'WYSIWYG fonts and sizes' }],
 ];
 
 function icon(node: IconNode): SVGElement {
