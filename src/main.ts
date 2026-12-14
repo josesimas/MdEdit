@@ -8,6 +8,8 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { confirm, message, open, save } from '@tauri-apps/plugin-dialog';
 
 import { askForLink } from './dialogs';
+import { chooseFonts } from './font-dialog';
+import { applyFonts, loadFonts } from './fonts';
 import { displayUrl, importImage, saveImageData } from './images';
 import { basename, extension, IMAGE_EXTENSIONS, MARKDOWN_EXTENSIONS, stem } from './paths';
 import { Preview, renderToFragment } from './preview';
@@ -90,6 +92,10 @@ const wysiwyg = new WysiwygEditor({
   resolveImage: (url) => displayUrl(url, doc.path),
   uploadImage: (file) => storeImageFile(file),
 });
+
+/** Fonts of the WYSIWYG editor, chosen by the user. */
+let fonts = loadFonts();
+applyFonts(fonts);
 
 const surface = (): EditorSurface => (mode === 'split' ? source : wysiwyg);
 
@@ -415,6 +421,10 @@ async function runAction(action: ToolbarAction | string): Promise<void> {
       return pickImages();
     case 'link':
       return linkAction();
+    case 'fonts':
+      fonts = await chooseFonts(fonts);
+      surface().focus();
+      return;
     case 'mode_split':
       return setMode('split');
     case 'mode_wysiwyg':
